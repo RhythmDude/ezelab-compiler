@@ -1,10 +1,17 @@
 GCC = gcc
-#     ^^^ the name of GCC in your system
+BDIR = /usr/local/bin
+SRC := $(wildcard scripts/*.c)
+OBJS := $(SRC:.c=.o)
+TARGET := $(BDIR)/ezelab
+CFLAGS = -Wall -Wextra
 
-BDIR = /usr/local/bin/ezelab
-#      ^^^ where the resulting build is taken
-OBJS = scripts/ezelab \
+all: $(TARGET)
 
+$(TARGET): $(OBJS)
+	$(GCC) $(CFLAGS) $(OBJS) -o $@
 
-all: $(OBJS)
-	$(GCC) -c scripts/ezelab.c -o $(BDIR)
+%.o: %.c
+	$(GCC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJS) $(TARGET)
