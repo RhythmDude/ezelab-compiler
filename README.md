@@ -3,7 +3,7 @@
 
 The CLI tool for compiling Ezelab programming language scripts.
 
-Building:
+### Building
 1. Be on linux and clone this repo
 2. Have GCC installed.
 3. Change the GCC variable in the Makefile to match what you have in PATH, and customize the build directory (BDIR) if needed (Not recommended to change)
@@ -14,5 +14,5 @@ Building:
 ### Usage
 Command name is simply 'ezelab'.
 Flags:
-    -h, --help: Print a helpful screen showing flags.
+    -h, --help: Print a helpful screen showing flags. <br>
     -c, --compile filename result-object: Compile an Ezelab script with the name of filename in the working directory, and output it to the resulting object file. E.G: ezelab -c script.ezlb ~/scripts/script.o
